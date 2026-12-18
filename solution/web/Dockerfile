@@ -1,7 +1,7 @@
 FROM node:22-slim AS builder
 
 # 安裝 git（Quartz 安裝外掛時會用到）
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /usr/src/app
 COPY package.json package-lock.json* .npmrc* ./
